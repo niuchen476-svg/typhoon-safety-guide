@@ -5,6 +5,13 @@ const warningLevels = [
   { level: "红色", action: "转移", detail: "全员居家避险，不外出、不围观、不涉水", color: "red" },
 ];
 
+const scienceCards = [
+  ["01-definition.png", "台风的定义"], ["02-formation.png", "台风的形成条件"],
+  ["03-structure.png", "台风的结构"], ["04-lifecycle.png", "台风的生命周期"],
+  ["05-paths.png", "影响我国台风的典型移动路径"], ["06-impact.png", "台风的影响与危险区域"],
+  ["07-warning.png", "台风预警信号"],
+];
+
 const phases = [
   {
     id: "before",
@@ -55,7 +62,7 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#top" aria-label="返回顶部"><span className="brandMark">安</span><span>防台防汛安全教育</span></a>
         <nav aria-label="页面导航">
-          <a href="#warning">预警等级</a><a href="#before">登陆前</a><a href="#during">登陆时</a><a href="#after">台风后</a>
+          <a href="#science">台风科普</a><a href="#warning">预警等级</a><a href="#before">登陆前</a><a href="#during">登陆时</a><a href="#after">台风后</a>
         </nav>
         <a className="emergency" href="#checklist">查看安全清单</a>
       </header>
@@ -75,6 +82,14 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="scienceSection" id="science">
+        <div className="scienceIntro"><div><p className="miniTitle">TYPHOON SCIENCE</p><h2>认识台风，才能科学防范</h2></div><p>从形成、结构到移动路径与灾害影响，用气象灾害防御明白卡快速了解台风。</p></div>
+        <div className="scienceRail" aria-label="台风科普图片集">
+          {scienceCards.map((card, i) => <figure className="scienceCard" key={card[0]}><div className="scienceImage"><img src={`/typhoon-science/${card[0]}`} alt={`中国气象科普图：${card[1]}`} loading={i > 1 ? "lazy" : "eager"} /></div><figcaption><span>{String(i + 1).padStart(2, "0")}</span><b>{card[1]}</b></figcaption></figure>)}
+        </div>
+        <p className="railHint">← 横向滑动浏览全部 7 张科普图 →</p>
+      </section>
+
       <section className="section warningSection" id="warning">
         <div className="sectionIntro"><p className="miniTitle">KNOW THE SIGNALS</p><h2>看懂预警，行动快一步</h2><p>台风预警分为蓝、黄、橙、红四级。颜色越深，风险越高，应对措施越严格。</p></div>
         <div className="mantra"><span>记住口诀</span><b>蓝戒备 · 黄防御 · 橙躲避 · 红转移</b></div>
@@ -88,6 +103,11 @@ export default function Home() {
           <div className="phaseHead"><div className="phaseNo">{phase.index}</div><div><p>{phase.eyebrow}</p><h2>{phase.title}</h2><span>{phase.subtitle}</span></div><div className="weatherGlyph" aria-hidden="true">{phase.id === "before" ? "☂" : phase.id === "during" ? "⌁" : "☀"}</div></div>
           <div className="actionGrid">{phase.items.map((item, i) => <article key={item[0]}><span className="itemNo">{String(i + 1).padStart(2, "0")}</span><h3>{item[0]}</h3><p>{item[1]}</p></article>)}</div>
         </section>)}
+      </section>
+
+      <section className="officialTips section" aria-labelledby="official-tips-title">
+        <div className="sectionIntro"><p className="miniTitle">OFFICIAL SAFETY TIPS</p><h2 id="official-tips-title">关键动作，马上做到</h2><p>来自应急管理部的防台风提示：关好门窗，避开强风暴雨。</p></div>
+        <div className="officialTipGrid"><figure><img src="/typhoon-science/08-close-windows.jpg" alt="应急管理部提示：台风来袭，关门窗、不出门" loading="lazy"/><figcaption>居家时：关门窗，不出门</figcaption></figure><figure><img src="/typhoon-science/09-avoid-rain-wind.jpg" alt="应急管理部提示：防降雨、避大风" loading="lazy"/><figcaption>台风影响期：防降雨，避大风</figcaption></figure></div>
       </section>
 
       <section className="outdoor section" id="checklist">
