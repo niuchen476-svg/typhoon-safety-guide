@@ -12,6 +12,17 @@ const scienceCards = [
   ["07-warning.png", "台风预警信号"],
 ];
 
+const officialTipCards = [
+  ["08-close-windows.jpg", "关门窗，不出门"],
+  ["09-avoid-rain-wind.jpg", "防降雨，避大风"],
+  ["10-avoid-danger.jpg", "危险地，要远离"],
+  ["11-return-harbor.jpg", "船回港，人撤离"],
+  ["12-evacuate.jpg", "受威胁，快转移"],
+  ["13-supplies.jpg", "储食物，囤净水"],
+  ["14-utilities.jpg", "检煤气，查电源"],
+  ["15-call-119.jpg", "如被困，拨打119"],
+];
+
 const phases = [
   {
     id: "before",
@@ -107,7 +118,8 @@ export default function Home() {
 
       <section className="officialTips section" aria-labelledby="official-tips-title">
         <div className="sectionIntro"><p className="miniTitle">OFFICIAL SAFETY TIPS</p><h2 id="official-tips-title">关键动作，马上做到</h2><p>来自应急管理部的防台风提示：关好门窗，避开强风暴雨。</p></div>
-        <div className="officialTipGrid"><figure><img src="/typhoon-science/08-close-windows.jpg" alt="应急管理部提示：台风来袭，关门窗、不出门" loading="lazy"/><figcaption>居家时：关门窗，不出门</figcaption></figure><figure><img src="/typhoon-science/09-avoid-rain-wind.jpg" alt="应急管理部提示：防降雨、避大风" loading="lazy"/><figcaption>台风影响期：防降雨，避大风</figcaption></figure></div>
+        <div className="officialTipRail" aria-label="台风来袭如何应对图片集">{officialTipCards.map((card, i) => <figure key={card[0]}><img src={`/typhoon-science/${card[0]}`} alt={`应急管理部提示：${card[1]}`} loading="lazy"/><figcaption><span>{String(i + 1).padStart(2, "0")}</span>{card[1]}</figcaption></figure>)}</div>
+        <p className="officialRailHint">← 横向滑动浏览全部 8 条应对提示 →</p>
       </section>
 
       <section className="outdoor section" id="checklist">
